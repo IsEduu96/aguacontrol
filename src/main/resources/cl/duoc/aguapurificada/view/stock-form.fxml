@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="440.0" prefWidth="515.0" styleClass="fondo"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.aguapurificada.controller.StockFormController">
+    <top>
+        <VBox spacing="5.0" styleClass="cabecera">
+            <padding><Insets top="23.0" right="25.0" bottom="19.0" left="25.0" /></padding>
+            <children>
+                <Label fx:id="lblTitulo" text="Agregar stock" styleClass="titulo-formulario" />
+                <Label text="Agrega, retira o corrige unidades del inventario." styleClass="subtitulo" />
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <GridPane hgap="14.0" vgap="18.0" alignment="TOP_CENTER">
+            <padding><Insets top="30.0" right="25.0" bottom="18.0" left="25.0" /></padding>
+            <columnConstraints>
+            <ColumnConstraints prefWidth="170.0" />
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="265.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Producto:" styleClass="texto-etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbProducto" onAction="#actualizarPrecio" maxWidth="1.7976931348623157E308" promptText="Seleccionar producto" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="Precio unitario:" styleClass="texto-etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Label fx:id="lblPrecio" text="Selecciona un producto" styleClass="precio-producto" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label fx:id="lblMovimiento" text="Movimiento:" styleClass="texto-etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <ComboBox fx:id="cmbMovimiento" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label fx:id="lblCantidad" text="Unidades:" styleClass="texto-etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="txtCantidad" promptText="Ej.: 10" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </children>
+        </GridPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="11.0" styleClass="pie">
+            <padding><Insets top="17.0" right="25.0" bottom="19.0" left="25.0" /></padding>
+            <children>
+                <Button text="Cerrar sin guardar" onAction="#cerrar" styleClass="boton-secundario" />
+                <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar" styleClass="boton-primario" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

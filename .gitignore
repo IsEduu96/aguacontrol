@@ -1,0 +1,6 @@
+# Carpetas de compilación y del IDE (no se suben)
+target/
+out/
+.idea/
+*.iml
+.DS_Store

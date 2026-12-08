@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="610.0" prefWidth="960.0" styleClass="fondo"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.aguapurificada.controller.MainController">
+    <top>
+        <VBox spacing="17.0" styleClass="cabecera">
+            <padding><Insets top="23.0" right="26.0" bottom="20.0" left="26.0" /></padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="AQUACONTROL" styleClass="titulo-marca" />
+                                <Label text="Pedidos, clientes y stock · Agua purificada" styleClass="subtitulo" />
+                            </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="JavaFX + JDBC + MySQL" styleClass="etiqueta" />
+                    </children>
+                </HBox>
+                <HBox spacing="12.0" alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="Ver registros:" styleClass="texto-etiqueta" />
+                        <ComboBox fx:id="cmbVista" onAction="#cambiarVista" prefWidth="190.0" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnNuevoPedido" text="+ Nuevo pedido" onAction="#abrirPedido" styleClass="boton-primario" />
+                        <Button text="+ Agregar cliente" onAction="#abrirCliente" styleClass="boton-secundario" />
+                        <Button text="+ Agregar stock" onAction="#abrirStock" styleClass="boton-secundario" />
+                    </children>
+                </HBox>
+                <HBox fx:id="barraBusqueda" spacing="12.0" alignment="CENTER_LEFT">
+                    <children>
+                        <TextField fx:id="txtBuscar" promptText="Buscar por código, nombre o RUT del cliente" prefWidth="330.0" />
+                        <ComboBox fx:id="cmbFiltroTipo" prefWidth="200.0" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblCantidadPedidos" text="Pedidos: 0" styleClass="indicador" />
+                        <Label fx:id="lblTotalPedidos" text="Total: $0" styleClass="indicador" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <StackPane styleClass="panel-tabla" BorderPane.alignment="CENTER">
+            <BorderPane.margin><Insets top="18.0" right="26.0" bottom="18.0" left="26.0" /></BorderPane.margin>
+            <children>
+                <TableView fx:id="tablaPedidos" prefHeight="430.0" prefWidth="900.0">
+                    <placeholder><Label text="No hay pedidos para mostrar" /></placeholder>
+                    <columns>
+                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="85.0" />
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="155.0" />
+                        <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="190.0" />
+                        <TableColumn fx:id="colCliente" text="Cliente" prefWidth="160.0" />
+                        <TableColumn fx:id="colCantidadPedido" text="Cant." prefWidth="60.0" />
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="115.0" />
+                        <TableColumn fx:id="colTotal" text="Total (CLP)" prefWidth="125.0" />
+                    </columns>
+                </TableView>
+                <TableView fx:id="tablaClientes" prefHeight="430.0" prefWidth="900.0">
+                    <placeholder><Label text="No hay clientes registrados" /></placeholder>
+                    <columns>
+                        <TableColumn fx:id="colClienteId" text="ID" prefWidth="65.0" />
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="175.0" />
+                        <TableColumn fx:id="colRut" text="RUT" prefWidth="125.0" />
+                        <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="135.0" />
+                        <TableColumn fx:id="colDireccion" text="Dirección" prefWidth="370.0" />
+                    </columns>
+                </TableView>
+                <TableView fx:id="tablaStock" prefHeight="430.0" prefWidth="900.0">
+                    <placeholder><Label text="No hay productos registrados" /></placeholder>
+                    <columns>
+                        <TableColumn fx:id="colStockId" text="ID" prefWidth="60.0" />
+                        <TableColumn fx:id="colProducto" text="Producto" prefWidth="270.0" />
+                        <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="130.0" />
+                        <TableColumn fx:id="colPrecioUnitario" text="Precio unitario (CLP)" prefWidth="180.0" />
+                        <TableColumn fx:id="colValorTotal" text="Valor stock (CLP)" prefWidth="220.0" />
+                    </columns>
+                </TableView>
+            </children>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox spacing="12.0" alignment="CENTER_LEFT" styleClass="pie">
+            <padding><Insets top="15.0" right="26.0" bottom="16.0" left="26.0" /></padding>
+            <children>
+                <Label fx:id="lblEstado" text="Listo" styleClass="subtitulo" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="Recargar lista" onAction="#recargar" styleClass="boton-secundario" />
+                <Button text="Editar seleccionado" onAction="#editarSeleccionado" styleClass="boton-secundario" />
+                <Button text="Eliminar seleccionado" onAction="#eliminarSeleccionado" styleClass="boton-peligro" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

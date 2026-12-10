@@ -53,9 +53,8 @@ public class PedidoFormController {
         cmbFuncion.getItems().addAll(PedidoDispensador.NATURAL, PedidoDispensador.FRIO_CALOR);
         cmbEstado.getItems().addAll(EstadoPedido.values());
         cmbEstado.setValue(EstadoPedido.RECIBIDO);
-        cmbEstado.setDisable(true); // un pedido nuevo siempre parte en Recibido
+        cmbEstado.setDisable(true);
 
-        // Cada vez que cambia un dato, se recalcula el total que se ve abajo.
         cmbLitros.valueProperty().addListener((obs, antes, ahora) -> actualizarTotal());
         cmbMaterial.valueProperty().addListener((obs, antes, ahora) -> actualizarTotal());
         cmbTamano.valueProperty().addListener((obs, antes, ahora) -> actualizarTotal());
@@ -65,4 +64,95 @@ public class PedidoFormController {
 
         cargarClientes();
         cambiarTipo();
+    }
+
+    /** null = pedido nuevo; un pedido = editarlo. */
+    public void setPedido(Pedido pedido) {
+        pedidoEditando = pedido;
+        if (pedido == null) {
+            lblTitulo.setText("Nuevo pedido");
+            return;
+        }
+        lblTitulo.setText("Editar pedido " + pedido.getCodigo());
+        cmbTipo.setValue(pedido.getTipo());
+        cmbTipo.setDisable(true);          // el tipo no se cambia al editar
+        txtCodigo.setText(pedido.getCodigo());
+        txtCodigo.setEditable(false);      // RF4: el código no es editable
+        txtCodigo.setDisable(true);
+        seleccionarCliente(pedido.getCliente().getId());
+        txtCantidad.setText(String.valueOf(pedido.getCantidad()));
+        cmbEstado.setValue(pedido.getEstado());
+        cmbEstado.setDisable(false);
+
+        if (pedido instanceof PedidoBidon bidon) {
+            cmbLitros.setValue(bidon.getLitros());
+            cmbMaterial.setValue(bidon.getMaterial());
+        } else if (pedido instanceof PedidoDispensador dispensador) {
+            cmbTamano.setValue(dispensador.getTamano());
+            cmbFuncion.setValue(dispensador.getFuncion());
+        }
+        actualizarTotal();
+    }
+
+    /** RF6: al elegir el tipo, solo quedan habilitados los datos propios de ese tipo. */
+    @FXML
+    private void cambiarTipo() {
+        boolean esBidon = PedidoBidon.TIPO.equals(cmbTipo.getValue());
+        boolean esDispensador = PedidoDispensador.TIPO.equals(cmbTipo.getValue());
+        cmbLitros.setDisable(!esBidon);
+        cmbMaterial.setDisable(!esBidon);
+        cmbTamano.setDisable(!esDispensador);
+        cmbFuncion.setDisable(!esDispensador);
+
+        // En un pedido nuevo proponemos el siguiente código libre.
+        if (pedidoEditando == null && (esBidon || esDispensador)) {
+            try {
+                txtCodigo.setText(pedidoRepositorio.sugerirCodigo(esBidon ? "BD" : "DP"));
+            } catch (PersistenciaException e) {
+                txtCodigo.clear();
+            }
+        }
+        actualizarTotal();
+    }
+
+    /** RF1: registrar el cliente en ese momento, sin salir del pedido. */
+    @FXML
+    private void nuevoCliente() {
+        try {
+            FXMLLoader loader = Navegacion.cargar("cliente-form.fxml");
+            ClienteFormController controlador = loader.getController();
+            controlador.setCliente(null);
+            Navegacion.crearVentana(loader, "Clientes | AquaControl", btnGuardar.getScene().getWindow())
+                    .showAndWait();
+            if (controlador.isGuardado()) {
+                cargarClientes();
+                // El cliente recién creado es el último de la lista.
+                cmbCliente.getSelectionModel().selectLast();
+            }
+        } catch (IOException e) {
+            mensaje("No se pudo abrir el formulario de clientes.");
+        }
+    }
+
+    @FXML
+    private void guardar() {
+        try {
+            Pedido pedido = crearDesdeFormulario();
+            if (pedidoEditando != null) {
+                pedido.setId(pedidoEditando.getId());
+            }
+            pedidoRepositorio.guardar(pedido);
+            cerrar();
+        } catch (IllegalArgumentException e) {
+            mensaje(e.getMessage());
+        } catch (PersistenciaException e) {
+            String detalle = e.getCause() == null ? "" : "\nDetalle MySQL: " + e.getCause().getMessage();
+            mensaje(e.getMessage() + detalle);
+        }
+    }
+
+    @FXML
+    private void cerrar() {
+        Stage ventana = (Stage) btnGuardar.getScene().getWindow();
+        ventana.close();
     }

@@ -22,9 +22,6 @@ import java.io.IOException;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-/**
- * Formulario (vista secundaria) para registrar o editar un pedido.
- */
 public class PedidoFormController {
 
     @FXML private Label lblTitulo;
@@ -66,7 +63,6 @@ public class PedidoFormController {
         cambiarTipo();
     }
 
-    /** null = pedido nuevo; un pedido = editarlo. */
     public void setPedido(Pedido pedido) {
         pedidoEditando = pedido;
         if (pedido == null) {
@@ -94,7 +90,6 @@ public class PedidoFormController {
         actualizarTotal();
     }
 
-    /** RF6: al elegir el tipo, solo quedan habilitados los datos propios de ese tipo. */
     @FXML
     private void cambiarTipo() {
         boolean esBidon = PedidoBidon.TIPO.equals(cmbTipo.getValue());
@@ -104,7 +99,6 @@ public class PedidoFormController {
         cmbTamano.setDisable(!esDispensador);
         cmbFuncion.setDisable(!esDispensador);
 
-        // En un pedido nuevo proponemos el siguiente código libre.
         if (pedidoEditando == null && (esBidon || esDispensador)) {
             try {
                 txtCodigo.setText(pedidoRepositorio.sugerirCodigo(esBidon ? "BD" : "DP"));
@@ -115,7 +109,6 @@ public class PedidoFormController {
         actualizarTotal();
     }
 
-    /** RF1: registrar el cliente en ese momento, sin salir del pedido. */
     @FXML
     private void nuevoCliente() {
         try {
@@ -126,7 +119,6 @@ public class PedidoFormController {
                     .showAndWait();
             if (controlador.isGuardado()) {
                 cargarClientes();
-                // El cliente recién creado es el último de la lista.
                 cmbCliente.getSelectionModel().selectLast();
             }
         } catch (IOException e) {
@@ -155,4 +147,71 @@ public class PedidoFormController {
     private void cerrar() {
         Stage ventana = (Stage) btnGuardar.getScene().getWindow();
         ventana.close();
+    }
+
+    // --------------------------------------- apoyo
+
+    private Pedido crearDesdeFormulario() {
+        String tipo = cmbTipo.getValue();
+        if (tipo == null) {
+            throw new IllegalArgumentException("Tipo: selecciona el tipo de pedido.");
+        }
+        int cantidad = leerEntero(txtCantidad.getText(), "Cantidad: debe ser un número entero.");
+        Cliente cliente = cmbCliente.getValue();
+        EstadoPedido estado = cmbEstado.getValue();
+        int id = (pedidoEditando == null) ? 0 : pedidoEditando.getId();
+
+        if (PedidoBidon.TIPO.equals(tipo)) {
+            if (cmbLitros.getValue() == null) {
+                throw new IllegalArgumentException("Litros: elige 10 o 20.");
+            }
+            return new PedidoBidon(id, txtCodigo.getText(), cliente, cantidad, estado,
+                    cmbLitros.getValue(), cmbMaterial.getValue());
+        }
+        return new PedidoDispensador(id, txtCodigo.getText(), cliente, cantidad, estado,
+                cmbTamano.getValue(), cmbFuncion.getValue());
+    }
+
+    private void actualizarTotal() {
+        try {
+            Pedido borrador = crearDesdeFormulario();
+            lblTotal.setText("Total: " + formatoPesos(borrador.calcularTotal()));
+        } catch (IllegalArgumentException e) {
+            lblTotal.setText("Total: —");
+        }
+    }
+
+    private void cargarClientes() {
+        try {
+            cmbCliente.getItems().setAll(clienteRepositorio.listar());
+        } catch (PersistenciaException e) {
+            mensaje("No se pudieron cargar los clientes: " + e.getMessage());
+        }
+    }
+
+    private void seleccionarCliente(int idCliente) {
+        for (Cliente cliente : cmbCliente.getItems()) {
+            if (cliente.getId() == idCliente) {
+                cmbCliente.setValue(cliente);
+                return;
+            }
+        }
+    }
+
+    private int leerEntero(String texto, String mensajeError) {
+        try {
+            return Integer.parseInt(texto.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(mensajeError);
+        }
+    }
+
+    private String formatoPesos(long valor) {
+        return "$" + NumberFormat.getIntegerInstance(Locale.forLanguageTag("es-CL")).format(valor);
+    }
+
+    private void mensaje(String texto) {
+        Alert alerta = new Alert(Alert.AlertType.WARNING, texto, ButtonType.OK);
+        alerta.setHeaderText(null);
+        alerta.showAndWait();
     }

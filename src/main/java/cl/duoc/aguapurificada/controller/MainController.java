@@ -235,4 +235,77 @@ public class MainController {
         }
     }
 
+    // --------------------------------------------------------------- navegación a vistas secundarias
+
+    private void abrirFormularioPedido(Pedido pedido) {
+        try {
+            FXMLLoader loader = Navegacion.cargar("pedido-form.fxml");
+            PedidoFormController controlador = loader.getController();
+            controlador.setPedido(pedido);
+            Navegacion.crearVentana(loader, "Pedidos | AquaControl", ventana()).showAndWait();
+            recargar();
+        } catch (IOException e) {
+            error("No se pudo abrir el formulario de pedidos.");
+        }
+    }
+
+    private void abrirFormularioCliente(Cliente cliente) {
+        try {
+            FXMLLoader loader = Navegacion.cargar("cliente-form.fxml");
+            ClienteFormController controlador = loader.getController();
+            controlador.setCliente(cliente);
+            Navegacion.crearVentana(loader, "Clientes | AquaControl", ventana()).showAndWait();
+            cmbVista.setValue(VISTA_CLIENTES);
+            cambiarVista();
+            recargar();
+        } catch (IOException e) {
+            error("No se pudo abrir el formulario de clientes.");
+        }
+    }
+
+    private void abrirFormularioStock(ProductoStock producto) {
+        try {
+            FXMLLoader loader = Navegacion.cargar("stock-form.fxml");
+            StockFormController controlador = loader.getController();
+            controlador.setProducto(producto);
+            Navegacion.crearVentana(loader, "Stock | AquaControl", ventana()).showAndWait();
+            cmbVista.setValue(VISTA_STOCK);
+            cambiarVista();
+            recargar();
+        } catch (IOException e) {
+            error("No se pudo abrir el formulario de stock.");
+        }
+    }
+
+    private javafx.stage.Window ventana() {
+        return btnNuevoPedido.getScene().getWindow();
+    }
+
+    // ---------------------------------------------------- mensajes y formato
+
+    private static String formatoPesos(long valor) {
+        return "$" + NumberFormat.getIntegerInstance(Locale.forLanguageTag("es-CL")).format(valor);
+    }
+
+    private boolean confirmar(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.setTitle("Confirmar eliminación");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        Optional<ButtonType> respuesta = alerta.showAndWait();
+        return respuesta.isPresent() && respuesta.get() == ButtonType.OK;
+    }
+
+    private void aviso(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION, mensaje, ButtonType.OK);
+        alerta.setHeaderText(null);
+        alerta.showAndWait();
+    }
+
+    private void error(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.ERROR, mensaje, ButtonType.OK);
+        alerta.setHeaderText("No se pudo completar la operación");
+        alerta.showAndWait();
+    }
+
 }

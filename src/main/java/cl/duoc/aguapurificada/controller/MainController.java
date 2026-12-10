@@ -112,4 +112,127 @@ public class MainController {
         cambiarVista();
         recargar();
     }
+
+    // ---------------------------------------- vistas
+
+    @FXML
+    private void cambiarVista() {
+        String vista = cmbVista.getValue();
+        mostrar(tablaPedidos, VISTA_PEDIDOS.equals(vista));
+        mostrar(barraBusqueda, VISTA_PEDIDOS.equals(vista));
+        mostrar(tablaClientes, VISTA_CLIENTES.equals(vista));
+        mostrar(tablaStock, VISTA_STOCK.equals(vista));
+    }
+
+    private void mostrar(javafx.scene.Node nodo, boolean visible) {
+        nodo.setVisible(visible);
+        nodo.setManaged(visible);
+    }
+
+    @FXML
+    private void recargar() {
+        try {
+            pedidoRepositorio.listar();
+            aplicarFiltro();
+            tablaClientes.getItems().setAll(clienteRepositorio.listar());
+            tablaStock.getItems().setAll(stockRepositorio.listar());
+            lblEstado.setText("Datos cargados desde MySQL");
+        } catch (PersistenciaException e) {
+            String detalle = e.getCause() == null ? e.getMessage() : e.getCause().getMessage();
+            lblEstado.setText("Error de base de datos: " + detalle);
+        }
+    }
+
+    private void aplicarFiltro() {
+        String tipo = TODOS.equals(cmbFiltroTipo.getValue()) ? null : cmbFiltroTipo.getValue();
+        List<Pedido> filtrados = pedidoRepositorio.buscar(txtBuscar.getText(), tipo);
+        tablaPedidos.getItems().setAll(filtrados);
+        lblCantidadPedidos.setText("Pedidos: " + pedidoRepositorio.contar(filtrados));
+        lblTotalPedidos.setText("Total: " + formatoPesos(pedidoRepositorio.sumarTotales(filtrados)));
+    }
+
+    // -------------------------------------- botones de arriba
+
+    @FXML
+    private void abrirPedido() {
+        abrirFormularioPedido(null);
+    }
+
+    @FXML
+    private void abrirCliente() {
+        abrirFormularioCliente(null);
+    }
+
+    @FXML
+    private void abrirStock() {
+        abrirFormularioStock(null);
+    }
+
+    // ------------------------------------------------------------ botones de abajo
+
+    @FXML
+    private void editarSeleccionado() {
+        String vista = cmbVista.getValue();
+        if (VISTA_PEDIDOS.equals(vista)) {
+            Pedido pedido = tablaPedidos.getSelectionModel().getSelectedItem();
+            if (pedido == null) {
+                aviso("Selecciona un pedido para editar.");
+                return;
+            }
+            abrirFormularioPedido(pedido);
+        } else if (VISTA_CLIENTES.equals(vista)) {
+            Cliente cliente = tablaClientes.getSelectionModel().getSelectedItem();
+            if (cliente == null) {
+                aviso("Selecciona un cliente para editar.");
+                return;
+            }
+            abrirFormularioCliente(cliente);
+        } else {
+            ProductoStock producto = tablaStock.getSelectionModel().getSelectedItem();
+            if (producto == null) {
+                aviso("Selecciona un producto para editar.");
+                return;
+            }
+            abrirFormularioStock(producto);
+        }
+    }
+
+    @FXML
+    private void eliminarSeleccionado() {
+        String vista = cmbVista.getValue();
+        try {
+            if (VISTA_PEDIDOS.equals(vista)) {
+                Pedido pedido = tablaPedidos.getSelectionModel().getSelectedItem();
+                if (pedido == null) {
+                    aviso("Selecciona un pedido para eliminar.");
+                    return;
+                }
+                if (confirmar("¿Eliminar el pedido " + pedido.getCodigo() + "?")) {
+                    pedidoRepositorio.eliminar(pedido);
+                }
+            } else if (VISTA_CLIENTES.equals(vista)) {
+                Cliente cliente = tablaClientes.getSelectionModel().getSelectedItem();
+                if (cliente == null) {
+                    aviso("Selecciona un cliente para eliminar.");
+                    return;
+                }
+                if (confirmar("¿Eliminar al cliente " + cliente.getNombre() + "?")) {
+                    clienteRepositorio.eliminar(cliente);
+                }
+            } else {
+                ProductoStock producto = tablaStock.getSelectionModel().getSelectedItem();
+                if (producto == null) {
+                    aviso("Selecciona un producto para eliminar.");
+                    return;
+                }
+                if (confirmar("¿Eliminar " + producto.getProducto() + " del inventario?")) {
+                    stockRepositorio.eliminar(producto);
+                }
+            }
+            recargar();
+        } catch (PersistenciaException e) {
+            error(e.getMessage());
+        }
+    }
+
 }

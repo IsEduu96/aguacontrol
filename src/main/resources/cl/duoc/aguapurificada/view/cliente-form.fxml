@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="405.0" prefWidth="510.0" styleClass="fondo"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.aguapurificada.controller.ClienteFormController">
+    <top>
+        <VBox spacing="5.0" styleClass="cabecera">
+            <padding><Insets top="23.0" right="25.0" bottom="19.0" left="25.0" /></padding>
+            <children>
+                <Label fx:id="lblTitulo" text="Agregar cliente" styleClass="titulo-formulario" />
+                <Label text="Ingresa los datos del cliente." styleClass="subtitulo" />
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <GridPane hgap="15.0" vgap="15.0" alignment="TOP_CENTER">
+            <padding><Insets top="28.0" right="28.0" bottom="15.0" left="28.0" /></padding>
+            <columnConstraints>
+                <ColumnConstraints minWidth="108.0" prefWidth="108.0" />
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="290.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Nombre:" styleClass="texto-etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtNombre" promptText="Nombre completo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                <Label text="RUT:" styleClass="texto-etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtRut" promptText="12345678-9 (sin puntos)" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Label text="Teléfono:" styleClass="texto-etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtTelefono" promptText="912345678 (9 dígitos)" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Label text="Dirección:" styleClass="texto-etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="txtDireccion" promptText="Calle y número" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            </children>
+        </GridPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="11.0" styleClass="pie">
+            <padding><Insets top="17.0" right="25.0" bottom="19.0" left="25.0" /></padding>
+            <children>
+                <Button text="Cerrar sin guardar" onAction="#cerrar" styleClass="boton-secundario" />
+                <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar" styleClass="boton-primario" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>

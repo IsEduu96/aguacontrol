@@ -1,0 +1,28 @@
+.root {
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-font-size: 13px;
+}
+.fondo { -fx-background-color: #f4f9fc; }
+.cabecera { -fx-background-color: white; }
+.pie { -fx-background-color: white; }
+.titulo-marca { -fx-text-fill: #126e9d; -fx-font-size: 25px; -fx-font-weight: bold; }
+.titulo-formulario { -fx-text-fill: #17364e; -fx-font-size: 22px; -fx-font-weight: bold; }
+.subtitulo { -fx-text-fill: #60788b; -fx-font-size: 12px; }
+.texto-etiqueta { -fx-text-fill: #29465a; -fx-font-weight: bold; }
+.etiqueta { -fx-text-fill: #137aab; -fx-background-color: #e4f5fe; -fx-background-radius: 15; -fx-padding: 7 12; }
+.panel-tabla { -fx-background-color: white; -fx-background-radius: 9; -fx-padding: 9; }
+.button { -fx-cursor: hand; -fx-background-radius: 7; -fx-font-weight: bold; -fx-padding: 9 14; }
+.boton-primario { -fx-background-color: #1384b5; -fx-text-fill: white; }
+.boton-primario:hover { -fx-background-color: #0f709b; }
+.boton-secundario { -fx-background-color: #e5f0f7; -fx-text-fill: #255b77; }
+.boton-secundario:hover { -fx-background-color: #d3e6f1; }
+.boton-peligro { -fx-background-color: #fae5e5; -fx-text-fill: #a52f37; }
+.boton-peligro:hover { -fx-background-color: #f5d3d3; }
+.text-field, .combo-box { -fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #c8dce7; -fx-background-color: white; -fx-padding: 6; }
+.table-view { -fx-background-color: white; -fx-border-color: #e6eef4; -fx-border-radius: 5; }
+.table-view .column-header-background { -fx-background-color: #e6f2f9; }
+.table-view .column-header { -fx-background-color: transparent; -fx-size: 38; }
+.table-view .column-header .label { -fx-text-fill: #25536e; -fx-font-weight: bold; }
+
+.precio-producto { -fx-text-fill: #137aab; -fx-font-size: 17px; -fx-font-weight: bold; }
+.indicador { -fx-text-fill: #0f5f86; -fx-background-color: #e4f5fe; -fx-background-radius: 7; -fx-padding: 7 12; -fx-font-weight: bold; }

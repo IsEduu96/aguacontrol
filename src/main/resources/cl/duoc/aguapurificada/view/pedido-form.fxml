@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="560.0" styleClass="fondo"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.aguapurificada.controller.PedidoFormController">
+    <top>
+        <VBox spacing="5.0" styleClass="cabecera">
+            <padding><Insets top="23.0" right="25.0" bottom="19.0" left="25.0" /></padding>
+            <children>
+                <Label fx:id="lblTitulo" text="Nuevo pedido" styleClass="titulo-formulario" />
+                <Label text="Elige el tipo: solo se activan los datos de ese tipo." styleClass="subtitulo" />
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <GridPane hgap="15.0" vgap="13.0">
+            <padding><Insets top="24.0" right="28.0" bottom="12.0" left="28.0" /></padding>
+            <columnConstraints>
+                <ColumnConstraints minWidth="110.0" prefWidth="110.0" />
+                <ColumnConstraints hgrow="ALWAYS" prefWidth="330.0" />
+            </columnConstraints>
+            <children>
+                <Label text="Tipo:" styleClass="texto-etiqueta" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbTipo" onAction="#cambiarTipo" maxWidth="Infinity" promptText="Selecciona el tipo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Código:" styleClass="texto-etiqueta" GridPane.rowIndex="1" />
+                <TextField fx:id="txtCodigo" promptText="BD-0001 o DP-0001" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Cliente:" styleClass="texto-etiqueta" GridPane.rowIndex="2" />
+                <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <children>
+                        <ComboBox fx:id="cmbCliente" promptText="Selecciona un cliente" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                        <Button text="+ Nuevo" onAction="#nuevoCliente" styleClass="boton-secundario" />
+                    </children>
+                </HBox>
+
+                <Label text="Cantidad:" styleClass="texto-etiqueta" GridPane.rowIndex="3" />
+                <TextField fx:id="txtCantidad" promptText="Entre 1 y 20" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Label text="Estado:" styleClass="texto-etiqueta" GridPane.rowIndex="4" />
+                <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <Separator GridPane.columnSpan="2" GridPane.rowIndex="5" />
+
+                <Label text="Litros:" styleClass="texto-etiqueta" GridPane.rowIndex="6" />
+                <ComboBox fx:id="cmbLitros" maxWidth="Infinity" promptText="Solo bidones" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                <Label text="Material:" styleClass="texto-etiqueta" GridPane.rowIndex="7" />
+                <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" promptText="Solo bidones" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                <Label text="Tamaño:" styleClass="texto-etiqueta" GridPane.rowIndex="8" />
+                <ComboBox fx:id="cmbTamano" maxWidth="Infinity" promptText="Solo dispensadores" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+                <Label text="Función:" styleClass="texto-etiqueta" GridPane.rowIndex="9" />
+                <ComboBox fx:id="cmbFuncion" maxWidth="Infinity" promptText="Solo dispensadores" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+
+                <Label fx:id="lblTotal" text="Total: —" styleClass="precio-producto" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+            </children>
+        </GridPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="11.0" styleClass="pie">
+            <padding><Insets top="17.0" right="25.0" bottom="19.0" left="25.0" /></padding>
+            <children>
+                <Button text="Cerrar sin guardar" onAction="#cerrar" styleClass="boton-secundario" />
+                <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar" styleClass="boton-primario" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>
